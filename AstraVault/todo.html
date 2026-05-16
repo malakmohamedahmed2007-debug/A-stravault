@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Todo — AstraVault</title>
+  <meta name="description" content="Create, edit, update, and organize tasks dynamically." />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+  <div class="particles" id="particles"></div>
+
+  <nav class="nav" id="nav">
+    <a href="index.html" class="brand"><span class="brand-mark"></span>AstraVault</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="modal.html">Modal</a></li>
+      <li><a href="todo.html" class="active">Todo</a></li>
+      <li><a href="table.html">Table</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+      </button>
+      <button class="mobile-toggle" id="mobileToggle"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+
+  <main class="page-enter">
+    <div class="page-shell">
+      <div class="eyebrow reveal">Module 02 — Productivity</div>
+      <h1 class="page-title reveal reveal-delay-1">
+        A <span class="italic">quieter</span> way to do work.
+      </h1>
+      <p class="page-sub reveal reveal-delay-2">
+        Capture, refine, and complete. Every task is persisted locally —
+        no accounts, no clutter, just elegant momentum.
+      </p>
+
+      <div class="todo-layout">
+        <aside class="todo-side reveal">
+          <div class="progress-ring">
+            <svg viewBox="0 0 120 120">
+              <defs>
+                <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#e6b873"/>
+                  <stop offset="100%" stop-color="#9c8bbf"/>
+                </linearGradient>
+              </defs>
+              <circle class="progress-track" cx="60" cy="60" r="52"/>
+              <circle class="progress-bar" id="progressBar" cx="60" cy="60" r="52"
+                stroke-dasharray="326.7" stroke-dashoffset="326.7"/>
+            </svg>
+            <div class="progress-num">
+              <div><span id="progressPct">0</span>%<small>Complete</small></div>
+            </div>
+          </div>
+
+          <div class="filter-list">
+            <button class="filter-btn active" data-filter="all">All Tasks <span class="count" id="countAll">0</span></button>
+            <button class="filter-btn" data-filter="active">Active <span class="count" id="countActive">0</span></button>
+            <button class="filter-btn" data-filter="done">Completed <span class="count" id="countDone">0</span></button>
+          </div>
+
+          <button class="btn ghost" style="width:100%; margin-top:24px; justify-content:center;" id="clearDone">Clear Completed</button>
+        </aside>
+
+        <section class="todo-main reveal reveal-delay-1">
+          <form class="todo-form" id="todoForm">
+            <input type="text" class="input" id="todoInput" placeholder="What needs to be crafted today?" maxlength="120" />
+            <button type="submit" class="btn primary">Add <span class="arrow">+</span></button>
+          </form>
+
+          <div class="search-bar">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+            <input type="text" class="input" id="searchInput" placeholder="Search tasks..." />
+          </div>
+
+          <div class="todo-list" id="todoList"></div>
+
+          <div class="empty" id="emptyState" style="display:none;">
+            <div class="empty-illus">
+              <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            </div>
+            <h3>The vault is quiet.</h3>
+            <p>Add your first task above to begin.</p>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- Delete confirm -->
+  <div class="modal-overlay" id="confirmDelete" data-overlay>
+    <div class="modal">
+      <button class="modal-close" data-close><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+      <div class="modal-glyph" style="background: radial-gradient(circle, rgba(229,115,115,0.25), transparent 70%); border-color: rgba(229,115,115,0.3);">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#e57373" stroke-width="1.5"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
+      </div>
+      <h2>Delete this task?</h2>
+      <p class="modal-text" id="deleteText">This will permanently remove the task from the vault.</p>
+      <div class="modal-actions">
+        <button class="btn primary" id="confirmDeleteBtn">Yes, Delete</button>
+        <button class="btn ghost" data-close>Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--amber)" stroke-width="1.8"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg>
+    <span id="toastText">Saved</span>
+  </div>
+
+  <footer>
+    <div class="footer-grid">
+      <div><a href="index.html" class="brand"><span class="brand-mark"></span> AstraVault</a><p style="margin-top:18px;">A cinematic frontend studio. Vanilla HTML, CSS, JavaScript.</p></div>
+      <div><h4>Studio</h4><a href="index.html">Home</a><a href="modal.html">Modal</a><a href="todo.html">Todo</a><a href="table.html">Table</a></div>
+      <div><h4>Contact</h4><a href="#">hello@astravault.io</a></div>
+    </div>
+    <div class="footer-bottom"><span>© 2026 AstraVault Studio</span><span>Vanilla — no frameworks.</span></div>
+  </footer>
+
+  <script src="js/modal.js"></script>
+  <script src="js/todo.js"></script>
+</body>
+</html>
